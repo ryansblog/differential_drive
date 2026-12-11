@@ -55,21 +55,20 @@ def rviz_components():
 
 
 def robot_state_publisher():
-    model_file = Path(FindPackageShare("bringup")) / "model" / "differential_drive_chatgpt.urdf"
-    return LaunchDescription([
-        Node(
+    model_file = Path(get_package_share_directory("bringup")) / "model" / "differential_drive_chatgpt.urdf"
+    return Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",
             parameters=[{"robot_description": model_file.read_text()}],
             output="screen",
         )
-    ])
+
 
 def joint_state_publisher_gui():
     return Node(
         package="joint_state_publisher_gui",
         executable="joint_state_publisher_gui",
-    ),
+    )
 
 def generate_launch_description():
 
