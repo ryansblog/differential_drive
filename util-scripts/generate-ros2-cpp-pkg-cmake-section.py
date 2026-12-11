@@ -1,0 +1,240 @@
+from dataclasses import dataclass, field
+from copy import deepcopy
+SEP_HALF = "-" * 40
+SEP_LINE = SEP_HALF + SEP_HALF
+
+EXECUTABLE_TEMPLATE = """\
+# <start>Executable: [=[executable_name]=]</start>
+set(LOCAL_BINARY_NAME [=[executable_name]=])
+
+add_executable(${LOCAL_BINARY_NAME}
+    [=[executable_cpp_files]=]
+)
+
+# Set up dependencies
+ament_target_dependencies(${LOCAL_BINARY_NAME}
+    [=[ros2_dependencies]=]
+)
+
+target_link_libraries(${LOCAL_BINARY_NAME})
+
+target_include_directories(${LOCAL_BINARY_NAME} PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+
+target_compile_features(${LOCAL_BINARY_NAME} PUBLIC
+    [=[compile_features]=]
+)
+
+install(TARGETS ${LOCAL_BINARY_NAME} DESTINATION
+    lib/${PROJECT_NAME})
+    
+unset(LOCAL_BINARY_NAME)
+
+# <end>Executable: [=[executable_name]=]</end>
+"""
+
+
+SHARED_LIBRARY_TEMPLATE = """\
+# <start>Shared Library</start>
+
+# Shared library is accessed via the package. Therefore the
+# target name is the project name
+add_library(${PROJECT_NAME} SHARED
+    [=[library_cpp_files]=]
+)
+
+ament_target_dependencies(${PROJECT_NAME}
+    [=[ros2_dependencies]=]
+)
+
+target_include_directories(${PROJECT_NAME} PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+
+ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
+[=[export_ros2_dependencies]=]
+
+target_link_libraries(${PROJECT_NAME})
+
+install(
+    DIRECTORY include/
+    DESTINATION include
+)
+
+install(
+    TARGETS ${PROJECT_NAME}
+    EXPORT export_${PROJECT_NAME}
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+    RUNTIME DESTINATION bin
+    INCLUDES DESTINATION include
+)
+# <end>Shared Library</end>
+"""
+
+DEFAULT_COMPILER_FEATURES = ["c_std_99", "cxx_std_17"]
+
+
+@dataclass
+class ExecutableConfig:
+    package_name: str
+    executable_name: str
+    executable_cpp_files: list[str]
+    ros2_dependencies: list[str]
+    compile_features: list[str] = field(default_factory=lambda: deepcopy(DEFAULT_COMPILER_FEATURES))
+
+@dataclass
+class SharedLibraryConfig:
+    package_name: str
+    library_cpp_files: list[str]
+    ros2_dependencies: list[str]
+    compile_features: list[str] = field(default_factory=lambda: deepcopy(DEFAULT_COMPILER_FEATURES))
+
+
+def make_quote_items(items, delimiter="\n", indent=4):
+    v = [f'"{item}"' for item in items]
+    return (delimiter + " " * indent).join(v)
+
+
+def transcribe_executable_config(cfg: ExecutableConfig):
+    output = EXECUTABLE_TEMPLATE.replace("[=[executable_name]=]", cfg.executable_name)
+    output = output.replace("[=[executable_cpp_files]=]", make_quote_items(cfg.executable_cpp_files))
+    output = output.replace("[=[ros2_dependencies]=]", "\n".join(cfg.ros2_dependencies))
+    output = output.replace("[=[compile_features]=]", make_quote_items(cfg.compile_features))
+    return output
+
+def transcribe_shared_library_config(cfg: SharedLibraryConfig):
+    export_dependencies = [f"ament_export_dependencies({item})" for item in cfg.ros2_dependencies]
+
+    actions = [
+        ("[=[library_cpp_files]=]", make_quote_items(cfg.library_cpp_files)),
+        ("[=[ros2_dependencies]=]", "\n".join(cfg.ros2_dependencies)),
+        ("[=[export_ros2_dependencies]=]", "\n".join(export_dependencies)),
+        ("[=[compile_features]=]", make_quote_items(cfg.compile_features))
+    ]
+    output = SHARED_LIBRARY_TEMPLATE
+    for origin, replacement in actions:
+        output = output.replace(origin, replacement)
+    return output
+
+def transcribe(cfg):
+    match cfg:
+        case ExecutableConfig():
+            return transcribe_executable_config(cfg)
+        case SharedLibraryConfig():
+            return transcribe_shared_library_config(cfg)
+        case _:
+            raise RuntimeError
+
+configs = [
+    ExecutableConfig(
+        package_name= "cpp_package_with_executables",
+        executable_name="sample_class_local_node",
+        executable_cpp_files=[
+            "src/sample_class_local_node_main.cpp",
+        ],
+        ros2_dependencies=[
+            "rclcpp",
+            "cpp_package_with_a_library"
+        ],
+    ),
+
+    ExecutableConfig(
+        package_name= "cpp_package_with_executables",
+        executable_name="publisher_node",
+        executable_cpp_files=[
+            "src/publisher_node.cpp",
+        ],
+        ros2_dependencies=[
+            "rclcpp",
+            "cpp_package_with_interfaces"
+        ],
+    ),
+
+    ExecutableConfig(
+        package_name= "cpp_package_with_executables",
+        executable_name="subscriber_node",
+        executable_cpp_files=[
+            "src/subscriber_node.cpp",
+        ],
+        ros2_dependencies=[
+            "rclcpp",
+            "cpp_package_with_interfaces"
+        ],
+    ),
+
+    ExecutableConfig(
+        package_name= "cpp_package_with_executables",
+        executable_name="server_node",
+        executable_cpp_files=[
+            "src/server_node.cpp",
+        ],
+        ros2_dependencies=[
+            "rclcpp",
+            "cpp_package_with_interfaces"
+        ],
+    ),
+
+    ExecutableConfig(
+        package_name= "cpp_package_with_executables",
+        executable_name="client_node",
+        executable_cpp_files=[
+            "src/client_node.cpp",
+        ],
+        ros2_dependencies=[
+            "rclcpp",
+            "cpp_package_with_interfaces"
+        ],
+    ),
+
+    ExecutableConfig(
+        package_name= "cpp_package_with_executables",
+        executable_name="action_server_node",
+        executable_cpp_files=[
+            "src/action_server_node.cpp",
+        ],
+        ros2_dependencies=[
+            "rclcpp",
+            "cpp_package_with_interfaces"
+        ],
+    ),
+
+    ExecutableConfig(
+        package_name= "cpp_package_with_executables",
+        executable_name="action_client_node",
+        executable_cpp_files=[
+            "src/action_client_node.cpp",
+        ],
+        ros2_dependencies=[
+            "rclcpp",
+            "cpp_package_with_interfaces"
+        ],
+    ),
+
+    # SharedLibraryConfig(
+    #     package_name="cpp_package_with_a_library",
+    #     library_cpp_files=[
+    #         "src/sample_class.cpp",
+    #         "src/sample_class_local_node.cpp"
+    #     ],
+    #     ros2_dependencies=["rclcpp"],
+    # )
+]
+
+print()
+for cfg in configs:
+    print("-" * 40 + f" Package: {cfg.package_name} " + "-" * 40)
+    result = transcribe(cfg)
+    print(result)
+    print()
+
+print(SEP_LINE)
+print("Command to launch executables")
+print(SEP_LINE)
+
+for cfg in configs:
+    if isinstance(cfg, ExecutableConfig):
+        print(f"ros2 run {cfg.package_name} {cfg.executable_name}")
+

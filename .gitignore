@@ -1,0 +1,17 @@
+# ROS 2 colcon workspace build artifacts
+/build/
+/install/
+/log/
+
+# JetBrains IDEs (CLion, PyCharm, IntelliJ, etc.)
+.idea/
+*.iml
+*.ipr
+*.iws
+cmake-build-*/
+
+# Generated CMake build artifacts inside src/_ide/
+/src/_ide/*
+!/src/_ide/CMakeLists.txt
+!/src/_ide/COLCON_IGNORE
+

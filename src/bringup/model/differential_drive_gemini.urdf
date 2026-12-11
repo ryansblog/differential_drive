@@ -1,0 +1,274 @@
+<?xml version="1.0"?>
+<robot name="diff_drive_gemini" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ==================== MATERIALS ==================== -->
+  <material name="chassis_gray">
+    <color rgba="0.25 0.28 0.32 1.0"/>
+  </material>
+  <material name="wheel_black">
+    <color rgba="0.10 0.10 0.10 1.0"/>
+  </material>
+  <material name="caster_silver">
+    <color rgba="0.65 0.65 0.65 1.0"/>
+  </material>
+  <material name="lidar_blue">
+    <color rgba="0.10 0.35 0.70 1.0"/>
+  </material>
+  <material name="camera_dark">
+    <color rgba="0.15 0.15 0.18 1.0"/>
+  </material>
+
+  <!-- ==================== BASE FOOTPRINT ==================== -->
+  <!-- Ground-plane reference frame (no inertia to satisfy KDL root-link rules) -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <!-- Axle height = drive wheel radius (0.08 m) -->
+    <origin xyz="0.0 0.0 0.08" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <!-- ==================== CHASSIS ==================== -->
+  <link name="base_link">
+    <visual>
+      <!-- Chassis center at z = +0.08 relative to base_link (world z: 0.06 to 0.26 m) -->
+      <origin xyz="0.0 0.0 0.08" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.60 0.42 0.20"/>
+      </geometry>
+      <material name="chassis_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.08" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.60 0.42 0.20"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0 0.0 0.08" rpy="0.0 0.0 0.0"/>
+      <mass value="15.0"/>
+      <inertia ixx="0.2705" ixy="0.0" ixz="0.0"
+               iyy="0.5000" iyz="0.0" izz="0.6705"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== DRIVE WHEELS ==================== -->
+  <!-- Left Drive Wheel -->
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0.0 0.24 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="left_wheel_link">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5707963 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+      <material name="wheel_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5707963 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <mass value="1.2"/>
+      <!-- Spin axis along Y -->
+      <inertia ixx="0.00208" ixy="0.0" ixz="0.0"
+               iyy="0.00384" iyz="0.0" izz="0.00208"/>
+    </inertial>
+  </link>
+
+  <!-- Right Drive Wheel -->
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0.0 -0.24 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="right_wheel_link">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5707963 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+      <material name="wheel_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5707963 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.04"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <mass value="1.2"/>
+      <inertia ixx="0.00208" ixy="0.0" ixz="0.0"
+               iyy="0.00384" iyz="0.0" izz="0.00208"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== PASSIVE CASTERS ==================== -->
+  <!-- Front Caster (touches ground at z = -0.08 and chassis bottom at z = -0.02) -->
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster_link"/>
+    <origin xyz="0.22 0.0 -0.05" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <link name="front_caster_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+      <material name="caster_silver"/>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="0.000108" ixy="0.0" ixz="0.0"
+               iyy="0.000108" iyz="0.0" izz="0.000108"/>
+    </inertial>
+  </link>
+
+  <!-- Rear Caster -->
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_caster_link"/>
+    <origin xyz="-0.22 0.0 -0.05" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <link name="rear_caster_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+      <material name="caster_silver"/>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="0.000108" ixy="0.0" ixz="0.0"
+               iyy="0.000108" iyz="0.0" izz="0.000108"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== TOP LIDAR ==================== -->
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <!-- Mounted flush on top of chassis (z = 0.18 + 0.03 = 0.21) -->
+    <origin xyz="0.0 0.0 0.21" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.045" length="0.06"/>
+      </geometry>
+      <material name="lidar_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.045" length="0.06"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.35"/>
+      <inertia ixx="0.000282" ixy="0.0" ixz="0.0"
+               iyy="0.000282" iyz="0.0" izz="0.000354"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== FRONT CAMERA ==================== -->
+  <joint name="front_camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_camera_link"/>
+    <!-- Flush on front face (x = 0.30 + 0.0125), 0.22 m off ground -->
+    <origin xyz="0.3125 0.0 0.14" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <link name="front_camera_link">
+    <visual>
+      <geometry>
+        <box size="0.025 0.090 0.025"/>
+      </geometry>
+      <material name="camera_dark"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.025 0.090 0.025"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.10"/>
+      <inertia ixx="0.000073" ixy="0.0" ixz="0.0"
+               iyy="0.000010" iyz="0.0" izz="0.000073"/>
+    </inertial>
+  </link>
+
+  <!-- Optical frame: +Z forward, +X right, +Y down -->
+  <joint name="front_camera_optical_joint" type="fixed">
+    <parent link="front_camera_link"/>
+    <child link="front_camera_optical_frame"/>
+    <origin xyz="0.0 0.0 0.0" rpy="-1.5707963 0.0 -1.5707963"/>
+  </joint>
+
+  <link name="front_camera_optical_frame"/>
+
+  <!-- ==================== BOTTOM BARCODE CAMERA ==================== -->
+  <joint name="bottom_camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="bottom_camera_link"/>
+    <!--
+      Centered on rotation axis (x=0, y=0) directly under chassis bottom (z=-0.02).
+      Pitch = +pi/2 rotates local +X straight down toward the floor (-Z in base_link).
+    -->
+    <origin xyz="0.0 0.0 -0.026" rpy="0.0 1.5707963 0.0"/>
+  </joint>
+
+  <link name="bottom_camera_link">
+    <visual>
+      <!-- Local X is vertical thickness (0.012 m); Y and Z form the 50x50 mm housing -->
+      <geometry>
+        <box size="0.012 0.050 0.050"/>
+      </geometry>
+      <material name="camera_dark"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.012 0.050 0.050"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.08"/>
+      <inertia ixx="0.000033" ixy="0.0" ixz="0.0"
+               iyy="0.000018" iyz="0.0" izz="0.000018"/>
+    </inertial>
+  </link>
+
+  <!-- Optical frame: +Z straight down into floor, +X robot right, +Y robot rear (image top = forward) -->
+  <joint name="bottom_camera_optical_joint" type="fixed">
+    <parent link="bottom_camera_link"/>
+    <child link="bottom_camera_optical_frame"/>
+    <origin xyz="0.0 0.0 0.0" rpy="-1.5707963 0.0 -1.5707963"/>
+  </joint>
+
+  <link name="bottom_camera_optical_frame"/>
+
+</robot>
