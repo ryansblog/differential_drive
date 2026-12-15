@@ -1,0 +1,657 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="aisle_01">
+  <!-- Aisle 01 | SI units | +X forward, +Y left, +Z up. Estimated masses and primitive inertias. -->
+  <material name="slate">
+    <color rgba="0.12 0.18 0.25 1" />
+  </material>
+  <material name="shell">
+    <color rgba="0.81 0.86 0.90 1" />
+  </material>
+  <material name="orange">
+    <color rgba="1 0.40 0.04 1" />
+  </material>
+  <material name="rubber">
+    <color rgba="0.04 0.05 0.06 1" />
+  </material>
+  <material name="steel">
+    <color rgba="0.46 0.55 0.63 1" />
+  </material>
+  <material name="glass">
+    <color rgba="0.03 0.35 0.49 1" />
+  </material>
+  <!-- Ground projection and axle midpoint. The chassis spans z = 0.115 to 0.260 m above ground. -->
+  <link name="base_footprint" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.0975" rpy="0 0 0" />
+      <mass value="26" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="0.37510416667" iyy="0.72502083333" izz="1.0090166667" />
+    </inertial>
+    <visual name="lower_visual">
+      <origin xyz="0 0 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.39 0.04" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="lower_collision">
+      <origin xyz="0 0 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.39 0.04" />
+      </geometry>
+    </collision>
+    <visual name="body_visual">
+      <origin xyz="-0.01 0 0.11" rpy="0 0 0" />
+      <geometry>
+        <box size="0.54 0.39 0.09" />
+      </geometry>
+      <material name="shell" />
+    </visual>
+    <collision name="body_collision">
+      <origin xyz="-0.01 0 0.11" rpy="0 0 0" />
+      <geometry>
+        <box size="0.54 0.39 0.09" />
+      </geometry>
+    </collision>
+    <visual name="nose_visual">
+      <origin xyz="0.27 0 0.11" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.39 0.09" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <collision name="nose_collision">
+      <origin xyz="0.27 0 0.11" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.39 0.09" />
+      </geometry>
+    </collision>
+    <visual name="deck_visual">
+      <origin xyz="0 0 0.1625" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.39 0.015" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="deck_collision">
+      <origin xyz="0 0 0.1625" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.39 0.015" />
+      </geometry>
+    </collision>
+    <visual name="left_shaft_visual">
+      <origin xyz="0 0.186 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.018" length="0.022" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="left_mount_visual">
+      <origin xyz="0 0.18 0.0125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.049 0.03 0.025" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="left_mount_collision">
+      <origin xyz="0 0.18 0.0125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.049 0.03 0.025" />
+      </geometry>
+    </collision>
+    <visual name="right_shaft_visual">
+      <origin xyz="0 -0.186 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.018" length="0.022" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="right_mount_visual">
+      <origin xyz="0 -0.18 0.0125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.049 0.03 0.025" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="right_mount_collision">
+      <origin xyz="0 -0.18 0.0125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.049 0.03 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.09" rpy="0 0 0" />
+  </joint>
+  <!-- Left drive wheel | 0.444 m track -->
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <mass value="1.6" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="0.0035733333333" iyy="0.0035733333333" izz="0.00648" />
+    </inertial>
+    <visual name="tire_visual">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.09" length="0.05" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision name="tire_collision">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.09" length="0.05" />
+      </geometry>
+    </collision>
+    <visual name="rim_visual">
+      <origin xyz="0 0.027 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.058" length="0.004" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="hub_visual">
+      <origin xyz="0 0.03 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.002" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <visual name="index_visual">
+      <origin xyz="0.041 0.0295 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.021 0.001 0.007" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="left_wheel" />
+    <origin xyz="0 0.222 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.01" friction="0.0" />
+  </joint>
+  <!-- Right drive wheel | 0.444 m track -->
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <mass value="1.6" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="0.0035733333333" iyy="0.0035733333333" izz="0.00648" />
+    </inertial>
+    <visual name="tire_visual">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.09" length="0.05" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision name="tire_collision">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.09" length="0.05" />
+      </geometry>
+    </collision>
+    <visual name="rim_visual">
+      <origin xyz="0 -0.027 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.058" length="0.004" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <visual name="hub_visual">
+      <origin xyz="0 -0.03 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.026" length="0.002" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <visual name="index_visual">
+      <origin xyz="0.041 -0.0295 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.021 0.001 0.007" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="right_wheel" />
+    <origin xyz="0 -0.222 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.01" friction="0.0" />
+  </joint>
+  <!-- Front passive caster | 25 mm trail -->
+  <link name="front_caster_fork">
+    <inertial>
+      <origin xyz="-0.018 0 -0.038" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="0.00025958333333" iyy="0.00029166666667" izz="0.00017791666667" />
+    </inertial>
+    <visual name="kingpin_visual">
+      <origin xyz="0 0 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.019" length="0.02" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="kingpin_collision">
+      <origin xyz="0 0 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.019" length="0.02" />
+      </geometry>
+    </collision>
+    <visual name="bridge_visual">
+      <origin xyz="-0.012 0 -0.028" rpy="0 0 0" />
+      <geometry>
+        <box size="0.058 0.05 0.016" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="bridge_collision">
+      <origin xyz="-0.012 0 -0.028" rpy="0 0 0" />
+      <geometry>
+        <box size="0.058 0.05 0.016" />
+      </geometry>
+    </collision>
+    <visual name="arm_-1_visual">
+      <origin xyz="-0.025 -0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="arm_-1_collision">
+      <origin xyz="-0.025 -0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+    </collision>
+    <visual name="arm_1_visual">
+      <origin xyz="-0.025 0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="arm_1_collision">
+      <origin xyz="-0.025 0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_caster_swivel" type="continuous">
+    <parent link="base_link" />
+    <child link="front_caster_fork" />
+    <origin xyz="0.215 0 0.025" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0.01" friction="0.0" />
+  </joint>
+  <link name="front_caster_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <mass value="0.25" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="9.53125e-05" iyy="9.53125e-05" izz="0.000153125" />
+    </inertial>
+    <visual name="roller_visual">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.03" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision name="roller_collision">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_caster_axle" type="continuous">
+    <parent link="front_caster_fork" />
+    <child link="front_caster_wheel" />
+    <origin xyz="-0.025 0 -0.08" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.01" friction="0.0" />
+  </joint>
+  <!-- Rear passive caster | 25 mm trail -->
+  <link name="rear_caster_fork">
+    <inertial>
+      <origin xyz="-0.018 0 -0.038" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="0.00025958333333" iyy="0.00029166666667" izz="0.00017791666667" />
+    </inertial>
+    <visual name="kingpin_visual">
+      <origin xyz="0 0 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.019" length="0.02" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="kingpin_collision">
+      <origin xyz="0 0 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.019" length="0.02" />
+      </geometry>
+    </collision>
+    <visual name="bridge_visual">
+      <origin xyz="-0.012 0 -0.028" rpy="0 0 0" />
+      <geometry>
+        <box size="0.058 0.05 0.016" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="bridge_collision">
+      <origin xyz="-0.012 0 -0.028" rpy="0 0 0" />
+      <geometry>
+        <box size="0.058 0.05 0.016" />
+      </geometry>
+    </collision>
+    <visual name="arm_-1_visual">
+      <origin xyz="-0.025 -0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="arm_-1_collision">
+      <origin xyz="-0.025 -0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+    </collision>
+    <visual name="arm_1_visual">
+      <origin xyz="-0.025 0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="arm_1_collision">
+      <origin xyz="-0.025 0.021 -0.062" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.008 0.052" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_caster_swivel" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_caster_fork" />
+    <origin xyz="-0.215 0 0.025" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0.01" friction="0.0" />
+  </joint>
+  <link name="rear_caster_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <mass value="0.25" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="9.53125e-05" iyy="9.53125e-05" izz="0.000153125" />
+    </inertial>
+    <visual name="roller_visual">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.03" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision name="roller_collision">
+      <origin xyz="0 0 0" rpy="1.5707963268 0 0" />
+      <geometry>
+        <cylinder radius="0.035" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_caster_axle" type="continuous">
+    <parent link="rear_caster_fork" />
+    <child link="rear_caster_wheel" />
+    <origin xyz="-0.025 0 -0.08" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.01" friction="0.0" />
+  </joint>
+  <!-- LiDAR scan plane at 330 mm. -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 -0.019" rpy="0 0 0" />
+      <mass value="0.65" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="0.0009698" iyy="0.0009698" izz="0.0008125" />
+    </inertial>
+    <visual name="pedestal_visual">
+      <origin xyz="0 0 -0.052" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.036" length="0.036" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="pedestal_collision">
+      <origin xyz="0 0 -0.052" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.036" length="0.036" />
+      </geometry>
+    </collision>
+    <visual name="base_visual">
+      <origin xyz="0 0 -0.024" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.02" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="base_collision">
+      <origin xyz="0 0 -0.024" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.02" />
+      </geometry>
+    </collision>
+    <visual name="window_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.048" length="0.028" />
+      </geometry>
+      <material name="glass" />
+    </visual>
+    <collision name="window_collision">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.048" length="0.028" />
+      </geometry>
+    </collision>
+    <visual name="cap_visual">
+      <origin xyz="0 0 0.023" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.018" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <collision name="cap_collision">
+      <origin xyz="0 0 0.023" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.018" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_link" />
+    <origin xyz="0 0 0.24" rpy="0 0 0" />
+  </joint>
+  <!-- Camera links look along +X. Optical frames use +Z forward, +X right, +Y down. -->
+  <link name="front_camera_link">
+    <inertial>
+      <origin xyz="-0.0155 0 0" rpy="0 0 0" />
+      <mass value="0.15" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="9.05e-05" iyy="3.40625e-05" izz="8.04625e-05" />
+    </inertial>
+    <visual name="housing_visual">
+      <origin xyz="-0.0185 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.074 0.042" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="housing_collision">
+      <origin xyz="-0.0185 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.074 0.042" />
+      </geometry>
+    </collision>
+    <visual name="lens_visual">
+      <origin xyz="-0.003 0 0" rpy="0 1.5707963268 0" />
+      <geometry>
+        <cylinder radius="0.014" length="0.006" />
+      </geometry>
+      <material name="glass" />
+    </visual>
+    <collision name="lens_collision">
+      <origin xyz="-0.003 0 0" rpy="0 1.5707963268 0" />
+      <geometry>
+        <cylinder radius="0.014" length="0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_camera_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="front_camera_link" />
+    <origin xyz="0.311 0 0.12" rpy="0 0 0" />
+  </joint>
+  <link name="front_camera_optical_frame" />
+  <joint name="front_camera_optical_joint" type="fixed">
+    <parent link="front_camera_link" />
+    <child link="front_camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963268 0 -1.5707963268" />
+  </joint>
+  <link name="floor_camera_link">
+    <inertial>
+      <origin xyz="-0.0125 0 0" rpy="0 0 0" />
+      <mass value="0.15" />
+      <inertia ixy="0" ixz="0" iyz="0" ixx="9.05e-05" iyy="2.98625e-05" izz="7.62625e-05" />
+    </inertial>
+    <visual name="housing_visual">
+      <origin xyz="-0.0155 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.074 0.042" />
+      </geometry>
+      <material name="slate" />
+    </visual>
+    <collision name="housing_collision">
+      <origin xyz="-0.0155 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.074 0.042" />
+      </geometry>
+    </collision>
+    <visual name="lens_visual">
+      <origin xyz="-0.003 0 0" rpy="0 1.5707963268 0" />
+      <geometry>
+        <cylinder radius="0.014" length="0.006" />
+      </geometry>
+      <material name="glass" />
+    </visual>
+    <collision name="lens_collision">
+      <origin xyz="-0.003 0 0" rpy="0 1.5707963268 0" />
+      <geometry>
+        <cylinder radius="0.014" length="0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="floor_camera_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="floor_camera_link" />
+    <origin xyz="0 0 0" rpy="0 1.5707963268 0" />
+  </joint>
+  <link name="floor_camera_optical_frame" />
+  <joint name="floor_camera_optical_joint" type="fixed">
+    <parent link="floor_camera_link" />
+    <child link="floor_camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963268 0 -1.5707963268" />
+  </joint>
+  <!-- Gazebo Sim Harmonic | Enable gz-sim-sensors-system (ogre2) in the world. Topics use Gazebo Transport. -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <topic>/aisle_01/scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.141592653589793</min_angle>
+            <max_angle>3.1328660073298216</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>20</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <gazebo reference="front_camera_link">
+    <sensor name="front_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <topic>/aisle_01/front_camera/image</topic>
+      <gz_frame_id>front_camera_optical_frame</gz_frame_id>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.5707963267948966</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.01</near>
+          <far>30</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <gazebo reference="floor_camera_link">
+    <sensor name="floor_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <topic>/aisle_01/floor_camera/image</topic>
+      <gz_frame_id>floor_camera_optical_frame</gz_frame_id>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.3962634015954636</horizontal_fov>
+        <image>
+          <width>1920</width>
+          <height>1080</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.01</near>
+          <far>2</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.444</wheel_separation>
+      <wheel_radius>0.09</wheel_radius>
+      <topic>/aisle_01/cmd_vel</topic>
+      <odom_topic>/aisle_01/odom</odom_topic>
+      <tf_topic>/aisle_01/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/aisle_01/joint_states</topic>
+    </plugin>
+  </gazebo>
+</robot>

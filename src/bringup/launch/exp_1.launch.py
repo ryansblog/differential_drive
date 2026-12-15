@@ -6,6 +6,7 @@ from launch_ros.substitutions import FindPackageShare
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from ament_index_python.packages import get_package_share_directory
+from launch.substitutions import TextSubstitution
 
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration, AndSubstitution, EqualsSubstitution, NotEqualsSubstitution, PathJoinSubstitution
@@ -21,41 +22,59 @@ from launch.substitutions import LaunchConfiguration, AndSubstitution, EqualsSub
 
 def rviz_components():
     rviz_arg = DeclareLaunchArgument("rviz", default_value="false")
-    rviz_config_arg = DeclareLaunchArgument("rviz_config", default_value="")
-    # An alternative approach is to use OpaqueFunction
-    components = [
+    # rviz_config_arg = DeclareLaunchArgument("rviz_config", default_value="")
+    rviz_config = "diff_drive_chatgpt.rviz"
+    return [
         rviz_arg,
-        rviz_config_arg,
         Node(
             package="rviz2",
             executable="rviz2",
-            condition=IfCondition(
-                AndSubstitution(
-                    LaunchConfiguration("rviz"),
-                    EqualsSubstitution(LaunchConfiguration("rviz_config"), "")
-                )),
-            arguments=[]
-        ),
-        Node(
-            package="rviz2",
-            executable="rviz2",
-            condition=IfCondition(
-                AndSubstitution(
-                    LaunchConfiguration("rviz"),
-                    NotEqualsSubstitution(LaunchConfiguration("rviz_config"), "")
-                )),
+            condition=IfCondition(LaunchConfiguration("rviz")),
             arguments=["-d", PathJoinSubstitution([
                 FindPackageShare("bringup"),
                 "config",
-                LaunchConfiguration("rviz_config")
+                rviz_config
             ])]
         ),
+
     ]
+
+    # An alternative approach is to use OpaqueFunction
+    # components = [
+    #     rviz_arg,
+    #     # rviz_config_arg,
+    #     Node(
+    #         package="rviz2",
+    #         executable="rviz2",
+    #         condition=IfCondition(
+    #             AndSubstitution(
+    #                 LaunchConfiguration("rviz"),
+    #                 EqualsSubstitution(LaunchConfiguration("rviz_config"), "")
+    #             )),
+    #         arguments=[]
+    #     ),
+    #     Node(
+    #         package="rviz2",
+    #         executable="rviz2",
+    #         condition=IfCondition(
+    #             AndSubstitution(
+    #                 LaunchConfiguration("rviz"),
+    #                 NotEqualsSubstitution(LaunchConfiguration("rviz_config"), "")
+    #             )),
+    #         arguments=["-d", PathJoinSubstitution([
+    #             FindPackageShare("bringup"),
+    #             "config",
+    #             # LaunchConfiguration("rviz_config")
+    #             rviz_config
+    #         ])]
+    #     ),
+    # ]
     return components
 
 
 def robot_state_publisher():
-    model_file = Path(get_package_share_directory("bringup")) / "model" / "differential_drive_chatgpt.urdf"
+    # model_file = Path(get_package_share_directory("bringup")) / "model" / "differential_drive_chatgpt_v4.urdf"
+    model_file = Path(get_package_share_directory("bringup")) / "model" / "differential_drive_gemini.urdf"
     return Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",
