@@ -89,12 +89,31 @@ def joint_state_publisher_gui():
         executable="joint_state_publisher_gui",
     )
 
+def gazebo_sim():
+    return IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(
+                get_package_share_directory("ros_gz_sim"),
+                "launch",
+                "gz_sim.launch.py")),
+
+        launch_arguments={
+            "gz_args": "-r shapes.sdf",
+        }.items(),
+    )
+
+
 def generate_launch_description():
 
     return LaunchDescription([
+        # Step 1: Check models in rviz
         *(rviz_components()),
         robot_state_publisher(),
         joint_state_publisher_gui(),
+
+
+        # Step 2: Check models in gazebo
+        gazebo_sim(),
         # Node(
         #     output='screen',
         #     emulate_tty=True,
@@ -102,17 +121,5 @@ def generate_launch_description():
         #     executable='client_node',
         #     name='demo_client_node',
         #     parameters=[]
-        # ),
-
-        # IncludeLaunchDescription(
-        #     PythonLaunchDescriptionSource(
-        #         os.path.join(
-        #             get_package_share_directory("ros_gz_sim"),
-        #             "launch",
-        #             "gz_sim.launch.py")),
-        #
-        #     launch_arguments={
-        #         "gz_args": "-r shapes.sdf",
-        #     }.items(),
         # ),
     ])

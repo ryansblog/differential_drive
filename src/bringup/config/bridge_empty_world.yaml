@@ -1,0 +1,4 @@
+- service_name: "/world/empty/create"
+  ros_type_name: "ros_gz_interfaces/srv/SpawnEntity"
+  gz_req_type_name: "ignition.msgs.EntityFactory"
+  gz_rep_type_name: "ignition.msgs.Boolean"
